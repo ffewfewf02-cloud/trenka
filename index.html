@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конструктор тренировок</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Тренировка</h1>
+            <div class="overall-progress">
+                <span>Выполнено тренировок: <b id="completedWorkouts">0</b> / <span id="totalWorkoutsCount">0</span></span>
+                <div class="progress-bar-bg">
+                    <div id="overallBar" class="progress-bar-fill"></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="timer-panel">
+            <div class="timer-display" id="timerDisplay">00:00</div>
+            <div class="timer-buttons">
+                <button class="t-btn" data-sec="60">60с</button>
+                <button class="t-btn" data-sec="90">90с</button>
+                <button class="t-btn" data-sec="120">2 мин</button>
+                <button class="t-btn" data-sec="180">3 мин</button>
+                <button id="stopTimerBtn" class="t-btn stop">✖</button>
+            </div>
+        </div>
+
+        <div class="week-tabs">
+            <button class="week-btn active" data-week="1">1 неделя</button>
+            <button class="week-btn" data-week="2">2 неделя</button>
+            <button class="week-btn" data-week="3">3 неделя</button>
+            <button class="week-btn" data-week="4">4 неделя</button>
+        </div>
+
+        <div id="copyWeekBar" class="copy-bar hidden">
+            <button id="copyPrevWeekBtn" class="copy-btn">📋 Скопировать упражнения с прошлой недели</button>
+        </div>
+
+        <div id="workoutsContainer" class="workouts-grid"></div>
+
+        <footer>
+            <button id="resetChecksBtn" class="footer-btn">🔄 Сбросить галочки (новый цикл)</button>
+            <button id="exportPlanBtn" class="footer-btn">💾 Скачать бэкап плана</button>
+        </footer>
+    </div>
+
+    <div id="exModal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modalTitle">Добавить упражнение</h3>
+            
+            <input type="text" id="exNameInput" placeholder="Название (например: Жим лежа)">
+            <div class="input-row">
+                <input type="text" id="exSetsInput" placeholder="Подходы (напр. 4x6)">
+                <input type="text" id="exWeightInput" placeholder="Вес (напр. 70 кг)">
+            </div>
+
+            <select id="exTypeSelect">
+                <option value="push">🔴 Грудь / Трицепс (Жим)</option>
+                <option value="pull">🔵 Спина (Тяги / Подтягивания)</option>
+                <option value="delts">🟡 Плечи (Махи / Разводки)</option>
+                <option value="biceps">🟢 Бицепс</option>
+                <option value="arms">🟣 Предплечья / Пронатор</option>
+                <option value="legs">🌸 Ноги / Ягодицы</option>
+                <option value="core">💠 Пресс / Кор / Вис</option>
+            </select>
+
+            <div class="modal-actions">
+                <button id="saveExBtn" class="save-btn">Сохранить</button>
+                <button id="cancelExBtn" class="cancel-btn">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="data.js"></script>
+</body>
+</html>
